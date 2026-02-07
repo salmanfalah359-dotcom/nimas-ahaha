@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You - Memory Lane</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #004225;
+            --text-color: #f8f9fa;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--primary-color);
+            color: var(--text-color);
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            text-align: center;
+            padding: 20px;
+            max-width: 600px;
+        }
+
+        /* Efek Animasi ala Framer (Spring/Bounce) */
+        .animate-up {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: moveUp 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes moveUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .delay-1 { animation-delay: 0.3s; }
+        .delay-2 { animation-delay: 0.8s; }
+        .delay-3 { animation-delay: 1.3s; }
+        .delay-4 { animation-delay: 2.0s; }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        p {
+            line-height: 1.6;
+            font-weight: 300;
+            font-size: 1.1rem;
+        }
+
+        .heart-icon {
+            font-size: 50px;
+            color: #ff4d4d;
+            margin: 20px 0;
+            display: inline-block;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        /* Floating elements ala framer motion */
+        .floating-circles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .circle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            animation: float 10s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100px) rotate(360deg); }
+        }
+
+        .restart-btn {
+            margin-top: 40px;
+            padding: 10px 20px;
+            background: transparent;
+            border: 1px solid white;
+            color: white;
+            border-radius: 20px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 0.8rem;
+            opacity: 0.6;
+            transition: 0.3s;
+        }
+
+        .restart-btn:hover {
+            opacity: 1;
+            background: white;
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="floating-circles">
+        <div class="circle" style="width: 80px; height: 80px; left: 10%; animation-duration: 8s;"></div>
+        <div class="circle" style="width: 120px; height: 120px; left: 70%; animation-duration: 12s;"></div>
+        <div class="circle" style="width: 50px; height: 50px; left: 40%; animation-duration: 15s;"></div>
+    </div>
+
+    <div class="container">
+        <div class="heart-icon animate-up">❤️</div>
+        
+        <h1 class="animate-up delay-1">Terima Kasih, Ya!</h1>
+        
+        <div class="animate-up delay-2">
+            <p>Makasih udah mau mainin game kecil ini dan meluangkan waktu buat inget-inget lagi foto kita. Setiap kepingan memori itu berharga banget buat aku.</p>
+        </div>
+
+        <div class="animate-up delay-3">
+            <p><i>Semoga kita bisa dapet medali emas di FIKSI bidang kesehatan ^^</i></p>
+            <p>Stay as wonderful as you are!</p>
+        </div>
+
+        <div class="animate-up delay-4" style="margin-top: 50px;">
+            <a href="index.html" class="restart-btn">Main Lagi?</a>
+        </div>
+    </div>
+
+    <audio src="musik_kedua.mp3" autoplay loop></audio>
+
+</body>
+</html>

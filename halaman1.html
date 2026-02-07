@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Lane - Bestie Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #004225;
+            --accent-color: #f8f9fa;
+            --card-back: #005c34;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            background-color: var(--primary-color);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* --- GAME SECTION --- */
+        #game-section {
+            text-align: center;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .game-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            max-width: 500px;
+            perspective: 1000px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            width: 90px;
+            height: 120px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+        }
+
+        .card.flipped { transform: rotateY(180deg); }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .card-front {
+            background-color: var(--card-back);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .card-front::after {
+            content: '✦';
+            font-size: 1.5rem;
+            color: rgba(255,255,255,0.15);
+        }
+
+        .card-back {
+            background-color: white;
+            transform: rotateY(180deg);
+            overflow: hidden;
+        }
+
+        .card-back img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Tombol Konfirmasi Muncul di Tengah Game */
+        #reveal-btn {
+            display: none; /* Muncul lewat JS */
+            opacity: 0;
+            background: white;
+            color: var(--primary-color);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            animation: bounceIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes bounceIn {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* --- FINAL SECTION --- */
+        #final-section {
+            display: none;
+            text-align: center;
+            max-width: 500px;
+        }
+
+        .animate-framer {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .message-title {
+            font-size: 2.2rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .message-body {
+            font-weight: 300;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .highlight {
+            display: block;
+            margin-top: 25px;
+            font-weight: 500;
+            font-style: italic;
+        }
+
+        /* Floating Background */
+        .bg-element {
+            position: fixed;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: -1;
+            animation: float 15s infinite alternate ease-in-out;
+        }
+
+        @keyframes float {
+            from { transform: translate(0, 0); }
+            to { transform: translate(40px, 60px); }
+        }
+
+        @media (max-width: 480px) {
+            .game-container { grid-template-columns: repeat(3, 1fr); }
+            .card { width: 85px; height: 110px; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-audio" src="musik_kedua.mp3" loop></audio>
+
+    <div class="bg-element" style="width: 400px; height: 400px; top: -150px; left: -100px;"></div>
+    <div class="bg-element" style="width: 250px; height: 250px; bottom: -50px; right: -30px; animation-delay: -5s;"></div>
+
+    <div id="game-section">
+        <h2 id="game-title" style="font-weight: 300; letter-spacing: 2px;">Match Our Memories</h2>
+        <div class="game-container" id="game-board"></div>
+        <button id="reveal-btn" onclick="transitionToFinal()">Show Message ✨</button>
+    </div>
+
+    <div id="final-section">
+        <div class="animate-framer" id="el1" style="font-size: 30px; margin-bottom: 10px;">☕</div>
+        <h1 class="animate-framer message-title" id="el2">We cleaned the board!</h1>
+        <div class="animate-framer message-body" id="el3">
+            <p>Thanks for being such a great friend and for all the chaos we've been through. 
+            Looking back at these photos reminds me that life is way better with a bestie like you.</p>
+            
+            <span class="highlight">To more memories and even more stupid jokes ahead. Cheers!</span>
+        </div>
+        <button onclick="location.reload()" class="animate-framer" id="el4" 
+            style="margin-top: 40px; background: transparent; border: 1px solid rgba(255,255,255,0.3); color: white; padding: 10px 20px; border-radius: 20px; cursor: pointer; font-family: 'Poppins';">
+            Play Again
+        </button>
+    </div>
+
+    <script>
+        const images = [
+            'foto1.jpeg', 'foto1.jpeg',
+            'foto2.jpeg', 'foto2.jpeg',
+            'foto3.jpeg', 'foto3.jpeg',
+            'foto4.jpeg', 'foto4.jpeg',
+            'foto5.jpeg', 'foto5.jpeg',
+            'foto6.jpeg', 'foto6.jpeg',
+        ];
+
+        images.sort(() => Math.random() - 0.5);
+
+        const gameBoard = document.getElementById('game-board');
+        const audio = document.getElementById('bg-audio');
+        let flippedCards = [];
+        let matchedCount = 0;
+
+        document.body.addEventListener('click', () => {
+            if (audio.paused) audio.play();
+        }, { once: true });
+
+        images.forEach(imgSrc => {
+            const card = document.createElement('div');
+            card.classList.add('card');
+            card.dataset.name = imgSrc;
+            card.innerHTML = `
+                <div class="card-face card-front"></div>
+                <div class="card-face card-back"><img src="${imgSrc}"></div>
+            `;
+            card.addEventListener('click', flipCard);
+            gameBoard.appendChild(card);
+        });
+
+        function flipCard() {
+            if (flippedCards.length < 2 && !this.classList.contains('flipped')) {
+                this.classList.add('flipped');
+                flippedCards.push(this);
+                if (flippedCards.length === 2) checkMatch();
+            }
+        }
+
+        function checkMatch() {
+            const [card1, card2] = flippedCards;
+            if (card1.dataset.name === card2.dataset.name) {
+                matchedCount += 2;
+                flippedCards = [];
+                if (matchedCount === images.length) {
+                    // Game Selesai: Munculkan tombol konfirmasi
+                    setTimeout(() => {
+                        document.getElementById('reveal-btn').style.display = 'inline-block';
+                    }, 500);
+                }
+            } else {
+                setTimeout(() => {
+                    card1.classList.remove('flipped');
+                    card2.classList.remove('flipped');
+                    flippedCards = [];
+                }, 800);
+            }
+        }
+
+        function transitionToFinal() {
+            const gameSec = document.getElementById('game-section');
+            gameSec.style.opacity = '0';
+            gameSec.style.transform = 'translateY(-20px)';
+            
+            setTimeout(() => {
+                gameSec.style.display = 'none';
+                const finalSec = document.getElementById('final-section');
+                finalSec.style.display = 'block';
+
+                const ids = ['el1', 'el2', 'el3', 'el4'];
+                ids.forEach((id, i) => {
+                    setTimeout(() => {
+                        const el = document.getElementById(id);
+                        el.style.transition = "all 1s cubic-bezier(0.16, 1, 0.3, 1)";
+                        el.style.opacity = "1";
+                        el.style.transform = "translateY(0)";
+                    }, i * 300);
+                });
+            }, 800);
+        }
+    </script>
+</body>
+</html>

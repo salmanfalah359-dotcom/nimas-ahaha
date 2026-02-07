@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Her</title>
+    <style>
+        body {
+            margin: 0;
+            background-color: #004225;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        #start-btn-img {
+            width: 250px; 
+            height: 250px;
+            cursor: pointer;
+            object-fit: cover;
+            animation: pulse 2s infinite; 
+            transition: transform 0.3s ease;
+        }
+
+        #start-btn-img:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 20px rgba(255, 255, 255, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+        }
+
+        .text-1 {
+            font-size: 1.5rem;
+            opacity: 0;
+            animation: fadeIn 2s forwards 1s;
+        }
+
+        .section-2 {
+            opacity: 0;
+            display: none;
+            margin-top: 20px;
+        }
+
+        .profile-img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            margin-bottom: 15px;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+
+        .text-2 {
+            font-size: 1.2rem;
+            font-style: italic;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .show {
+            display: block !important;
+            animation: fadeIn 2s forwards;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="wrapper">
+        <img src="solo.png" id="start-btn-img" alt="Mulai">
+    </div>
+
+    <div class="container" id="main-content" style="display: none;">
+        <div class="text-1">
+            "Her smiling eyes always seem to try to understand..."
+        </div>
+
+        <div class="section-2" id="photo-section">
+            <img src="kiss.png" alt="The Girl" class="profile-img">
+            <div class="text-2">
+                "All the love in my heart for the girl made in Japan"
+            </div>
+        </div>
+    </div>
+
+    <audio id="bg-audio" src="musik.mp3"></audio>
+
+    <script>
+        const btnImg = document.getElementById('start-btn-img');
+        const audio = document.getElementById('bg-audio');
+        const content = document.getElementById('main-content');
+        const photoSection = document.getElementById('photo-section');
+
+        btnImg.addEventListener('click', () => {
+            document.getElementById('wrapper').style.display = 'none';
+            content.style.display = 'block';
+            audio.play();
+
+            setTimeout(() => {
+                photoSection.classList.add('show');
+            }, 7000); 
+        });
+
+        // LOGIKA FADE OUT & PINDAH HALAMAN
+        audio.addEventListener('timeupdate', () => {
+            // Kita mulai fade out 4 detik sebelum lagu habis
+            const fadePoint = 4; 
+            
+            if (audio.currentTime >= (audio.duration - fadePoint) && !audio.paused) {
+                // Interval untuk mengecilkan volume setiap 200ms
+                if (!window.isFading) {
+                    window.isFading = true;
+                    const fadeOutInterval = setInterval(() => {
+                        if (audio.volume > 0.05) {
+                            audio.volume -= 0.05; // Kurangi volume perlahan
+                        } else {
+                            audio.volume = 0;
+                            clearInterval(fadeOutInterval);
+                        }
+                    }, 200);
+                }
+            }
+        });
+
+        // Pindah halaman saat audio benar-benar selesai
+        audio.addEventListener('ended', () => {
+            window.location.href = "halaman1.html"; 
+        });
+    </script>
+</body>
+</html>
